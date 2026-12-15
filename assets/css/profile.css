@@ -1,0 +1,122 @@
+:root { --global-theme-color: #0b57d0; --global-hover-color: #067de9; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body { margin: 0; background: #fff; color: #3c4043; font: 17px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+main, nav, footer { width: min(940px, calc(100% - 44px)); margin: auto; }
+.mast { border-bottom: 1px solid #ddd; }
+nav, nav div, footer { display: flex; align-items: center; gap: 22px; }
+nav { justify-content: space-between; padding: 15px 0; font-size: 15px; }
+nav a { color: #333; }
+nav .signature { font-weight: 600; }
+a { color: var(--global-theme-color); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.skip { position: absolute; left: -100vw; background: white; padding: 6px; }
+.skip:focus { left: 8px; }
+main.post { padding: 54px 0 30px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 34px; }
+.post-header { margin-bottom: 23px; }
+.post .post-title { font-size: clamp(40px, 5vw, 59px); line-height: 1.08; font-weight: 300; letter-spacing: -.045em; margin: 0 0 8px; }
+.post-title strong { font-weight: 650; }
+.affiliation, .label { color: #615860; }
+figure { margin: 6px 0 0; }
+figure img { width: 100%; height: auto; border-radius: 5px; display: block; }
+p { margin: 0 0 15px; }
+section { margin-top: 44px; }
+h2 { font-size: 30px; font-weight: 400; letter-spacing: -.035em; margin: 0 0 14px; }
+.row { display: grid; grid-template-columns: clamp(88px, 10vw, 106px) minmax(0, 1fr); gap: 10px; border-top: 1px solid #e4dfe3; padding: 13px 0; }
+.label { font-size: 14px; padding-top: 2px; }
+h3 { color: #282428; font-size: 19px; line-height: 1.4; margin: 0 0 5px; font-weight: 600; }
+.row p { margin: 0; font-size: 16px; }
+.row p + p { margin-top: 5px; }
+.project-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 160px; align-items: start; gap: 16px; }
+.project-with-photo figure { margin: 3px 0 0; }
+footer { justify-content: space-between; color: #615860; font-size: 13px; border-top: 1px solid #ddd; padding: 20px 0; }
+@media (max-width: 660px) {
+  main, nav, footer { width: calc(100% - 32px); }
+  nav { flex-wrap: wrap; gap: 3px 18px; }
+  nav div { gap: 12px; flex-wrap: wrap; }
+  main.post { padding-top: 30px; }
+  .intro { display: block; }
+  .intro .portrait-column { max-width: 194px; margin: 20px 0; }
+  .row { grid-template-columns: 1fr; gap: 5px; }
+  .project-with-photo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .project-with-photo figure { width: min(240px, 100%); }
+  footer { flex-wrap: wrap; gap: 4px 16px; }
+}
+
+.profile-buttons { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; clear: both; padding: 10px 0; }
+.profile-buttons a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: #5f6368; line-height: 1; }
+.profile-buttons a:hover, .profile-buttons a:focus-visible { color: var(--link, var(--global-theme-color)); }
+.profile-name, nav .brand, nav .signature { font-weight: 400; }
+.profile-name strong, nav strong, .post-title strong { font-weight: 700; }
+
+.affiliation-marks { display: grid; gap: 9px; padding-top: 12px; border-top: 1px solid #e1e4e7; }
+.affiliation-marks a { display: flex; align-items: center; gap: 11px; color: #353b41; text-align: left; font-size: 14px; line-height: 1.35; }
+.affiliation-marks img { width: 28px; height: 28px; object-fit: contain; margin: 0; padding: 0; border-radius: 0; float: none; }
+.affiliation-marks small { display: block; color: #62686e; font-size: 12px; }
+
+.profile-buttons .linkedin-icon { display: block; width: 24px; height: 24px; object-fit: contain; border-radius: 0; margin: 0; float: none; }
+
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 6px 0; }
+.news time, #publications .label { color: #555; font-size: 14px; }
+#publications .row { padding: 14px 0; }
+#publications .label { display: block; margin-bottom: 3px; }
+#publications .row p { font-size: 15px; line-height: 1.45; }
+#publications .row p + p { margin-top: 5px; }
+
+.news-date { color: #555; font-size: 14px; }
+
+.news-scroll {
+  max-height: min(11rem, 48vh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border-block: 1px solid #d8d8d8;
+  padding: 4px 12px 4px 0;
+}
+.news-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .news li { grid-template-columns: 1fr; gap: 1px; padding: 8px 0; }
+}
+
+.affiliation-marks .degree-thesis { margin: -3px 0 0 39px; color: var(--link, var(--global-theme-color)); font-size: 13px; }
+
+@media (max-width: 850px) {
+  .mast nav, .mast nav div { flex-wrap: wrap; gap: 6px 15px; }
+  .intro { gap: 22px; }
+}
+
+.topic {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  color: var(--global-theme-color);
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+}
+.topic:hover, .topic[aria-expanded="true"] { text-decoration-style: solid; }
+.topic:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.topic-note { border-left: 2px solid var(--global-theme-color); padding-left: 16px; margin: 16px 0 20px; font-size: 16px; }
+.topic-note[hidden] { display: none !important; }
+.topic-note h3 { font-size: 17px; }
+
+#education .degree-meta { font-size: 15px; color: #615860; }
+
+.topic-note ul { padding-left: 1.2em; margin: 0; }
+.topic-note li + li { margin-top: 9px; }
+.topic { max-width: 100%; white-space: normal; }
+
+.photo-gallery { position: relative; }
+#main-photo { width: 100%; aspect-ratio: 16 / 21; object-fit: contain; object-position: center; background: #fff; }
+.thumbnails { position: absolute; left: calc(100% + 10px); top: 0; display: flex; flex-direction: column; gap: 8px; }
+.thumbnails button { width: 48px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; }
+.thumbnails img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.thumbnails button:is(:hover, :focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (min-width: 661px) and (max-width: 1100px), (max-width: 280px) {
+  .thumbnails { position: static; flex-direction: row; justify-content: center; margin-top: 8px; }
+}

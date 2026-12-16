@@ -88,13 +88,27 @@
       </div>
       <figure class="portrait-column">
         <div class="photo-gallery" role="group" aria-label="Photo gallery">
-          <img id="main-photo" src="assets/img/michelle.jpg" alt="Portrait of Michelle Kim" width="480" height="720">
+          <div class="photo-stage">
+            <div class="photo-frame">
+              <img id="main-photo" src="assets/img/michelle.jpg" alt="Portrait of Michelle Kim" width="480" height="720">
+            </div>
+            <p id="photo-caption" hidden></p>
+          </div>
           <div class="thumbnails">
             <button type="button" aria-controls="main-photo">
-              <img src="v2/images/shenzhen.jpg" alt="Research at Scale group in Shenzhen">
+              <img src="v2/images/neurips-2026-sydney.jpg" data-caption="NeurIPS Conference @ Sydney (Dec 2026)" alt="With colleagues on Sydney Harbour during NeurIPS 2026">
             </button>
             <button type="button" aria-controls="main-photo">
-              <img src="v2/images/chi.jpg" alt="With colleagues at CHI in Yokohama">
+              <img src="v2/images/shenzhen.jpg" data-crop="sides" data-caption=" @ Shenzhen (Jan 2026)" data-caption-link="https://www.media.mit.edu/posts/research-at-scale-2026/" data-caption-link-text="Research at Scale" alt="Research at Scale group in Shenzhen">
+            </button>
+            <button type="button" aria-controls="main-photo">
+              <img src="v2/images/chi.jpg" data-caption="CHI Conference @ Yokohama (Apr 2025)" alt="With colleagues at CHI in Yokohama">
+            </button>
+            <button type="button" aria-controls="main-photo">
+              <img src="v2/images/mit-nlp-new-hampshire-overlook.jpg" data-caption="MIT NLP retreat @ New Hampshire (Nov 2026)" alt="With MIT NLP colleagues at a scenic overlook in New Hampshire">
+            </button>
+            <button type="button" aria-controls="main-photo">
+              <img src="v2/images/mit-nlp-new-hampshire-group.jpg" data-caption="MIT NLP retreat @ New Hampshire (Nov 2026)" alt="Group photo with MIT NLP colleagues in New Hampshire">
             </button>
           </div>
         </div>
@@ -107,7 +121,8 @@
       <h2 id="news-title">News &amp; Updates</h2>
       <div class="news-scroll" role="region" tabindex="0" aria-labelledby="news-title">
         <ul class="news">
-          <li><time datetime="2026-12-06">Dec 6–12, 2026</time><span>Attended <a href="https://neurips.cc/Conferences/2026/Dates">NeurIPS 2026</a> in Sydney, Australia.</span></li>
+          <li><time datetime="2026-12-06">Dec 6–12, 2026</time><span>Attended <a href="https://neurips.cc/Conferences/2026/Dates">NeurIPS 2026</a> in Sydney, Australia. <a href="v2/images/neurips-2026-sydney.jpg">Group photo</a></span></li>
+          <li><time datetime="2026-11-12">Nov 12–14, 2026</time><span>Had a blast with the MIT NLP folks in New Hampshire! We talked about recursive self-improvement (RSI) and what the next big thing in AI might be a decade from now.</span></li>
           <li><span class="news-date">Fall 2026</span><span>Received an <mark>OpenAI Research Award</mark> for “Foundation Models for Multimodal &amp; Longitudinal Wellness Sensing” through the <a href="https://genai.mit.edu/">MIT Generative AI Impact Consortium</a>. The competition received 188 proposals.</span></li>
           <li><time datetime="2026-09">Sep 2026</time><span>Named an MIT <a href="https://oge.mit.edu/fellowships/presidential-graduate-fellowship-program/" class="honor">Presidential Graduate Fellow</a> for 2026–27. <a href="https://www.media.mit.edu/posts/congratulations-to-the-2026-mas-fellowship-recipients/">Media Lab announcement</a></span></li>
           <li><time datetime="2026-07-06">Jul 6–11, 2026</time><span>Attended <a href="https://icml.cc/Conferences/2026">ICML 2026</a> in Seoul, South Korea.</span></li>
@@ -173,15 +188,28 @@
   </main>
   <footer><span>© 2026 Minsol Michelle Kim</span><span>Last updated <time datetime="2026-12">December 2026</time></span></footer>
   <script>
-    const mainPhoto = document.getElementById('main-photo');
+    let mainPhoto = document.getElementById('main-photo');
+    const photoFrame = mainPhoto.parentElement;
+    const photoCaption = document.getElementById('photo-caption');
     for (const button of document.querySelectorAll('.thumbnails button')) {
-      const thumbnail = button.querySelector('img');
       button.addEventListener('click', () => {
-        const previous = {src: mainPhoto.src, alt: mainPhoto.alt};
-        mainPhoto.src = thumbnail.src;
-        mainPhoto.alt = thumbnail.alt;
-        thumbnail.src = previous.src;
-        thumbnail.alt = previous.alt;
+        const thumbnail = button.querySelector('img');
+        mainPhoto.removeAttribute('id');
+        thumbnail.id = 'main-photo';
+        photoFrame.replaceChildren(thumbnail);
+        button.append(mainPhoto);
+        mainPhoto = thumbnail;
+
+        const {caption, captionLink, captionLinkText} = mainPhoto.dataset;
+        photoCaption.replaceChildren();
+        if (captionLink) {
+          const link = document.createElement('a');
+          link.href = captionLink;
+          link.textContent = captionLinkText;
+          photoCaption.append(link);
+        }
+        photoCaption.append(caption || '');
+        photoCaption.hidden = !caption && !captionLink;
       });
     }
   </script>

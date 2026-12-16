@@ -112,11 +112,16 @@ footer { justify-content: space-between; color: #615860; font-size: 13px; border
 .topic { max-width: 100%; white-space: normal; }
 
 .photo-gallery { position: relative; }
-#main-photo { width: 100%; aspect-ratio: 16 / 21; object-fit: contain; object-position: center; background: #fff; }
+.photo-stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; aspect-ratio: 16 / 21; }
+.photo-frame { overflow: hidden; border-radius: 5px; }
+#main-photo:not([data-caption]) { aspect-ratio: 16 / 21; object-fit: contain; }
+#main-photo[data-crop="sides"] { width: 116%; max-width: none; margin-inline: -8%; border-radius: 0; }
+#photo-caption { margin: 5px 0 0; color: var(--muted, #5f6368); font-size: 13px; line-height: 1.4; text-align: center; }
+#photo-caption a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 .thumbnails { position: absolute; left: calc(100% + 10px); top: 0; display: flex; flex-direction: column; gap: 8px; }
 .thumbnails button { width: 48px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; }
 .thumbnails img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .thumbnails button:is(:hover, :focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (min-width: 661px) and (max-width: 1100px), (max-width: 280px) {
-  .thumbnails { position: static; flex-direction: row; justify-content: center; margin-top: 8px; }
+  .thumbnails { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 }

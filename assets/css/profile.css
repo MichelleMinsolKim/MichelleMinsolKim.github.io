@@ -22,6 +22,7 @@ main.post { padding: 54px 0 30px; }
 figure { margin: 6px 0 0; }
 figure img { width: 100%; height: auto; border-radius: 5px; display: block; }
 p { margin: 0 0 15px; }
+.internship-note { color: #5f6368; font-style: italic; }
 section { margin-top: 44px; }
 h2 { font-size: 30px; font-weight: 400; letter-spacing: -.035em; margin: 0 0 14px; }
 .row { display: grid; grid-template-columns: clamp(88px, 10vw, 106px) minmax(0, 1fr); gap: 10px; border-top: 1px solid #e4dfe3; padding: 13px 0; }
@@ -99,9 +100,8 @@ footer { justify-content: space-between; color: #615860; font-size: 13px; border
   text-decoration: underline dotted;
   text-underline-offset: .2em;
 }
-.topic:hover, .topic[aria-expanded="true"] { text-decoration-style: solid; }
 .topic:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.topic-note { border-left: 2px solid var(--global-theme-color); padding-left: 16px; margin: 16px 0 20px; font-size: 16px; }
+.topic-note { background: #fffce8; border-left: 2px solid var(--global-theme-color); border-radius: 0 5px 5px 0; padding: 10px 16px; margin: 16px 0 20px; font-size: 16px; }
 .topic-note[hidden] { display: none !important; }
 .topic-note h3 { font-size: 17px; }
 

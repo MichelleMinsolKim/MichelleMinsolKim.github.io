@@ -3,11 +3,12 @@
   --muted: #3c4043;
   --link: #0b57d0;
   --accent: #067de9;
-  --wash: #ebf5fd;
-  --interest-ink: var(--link);
+  --wash: var(--honor-wash);
+  --interest-ink: var(--muted);
   --interest-wash: #f8f9fa;
   --honor-wash: #fffbdc;
-  --line: #cddff8;
+  --line: #7da9e8;
+  --topic-line: #4f8bd6;
 }
 body { color: var(--muted); }
 h1, h2, h3, .post-title, nav a, .label, #education .degree-meta { color: var(--ink); }
@@ -21,6 +22,7 @@ main p a:not(.honor):hover, main h3 a:hover, .news a:not(.honor):hover,
   color: var(--link);
   text-decoration-color: var(--accent);
 }
+.topic, .topic:hover, .topic[aria-expanded="true"] { text-decoration-color: var(--topic-line); text-decoration-style: dotted; text-decoration-thickness: 2px; }
 #publications h3 a:not(:hover):not(:focus-visible),
 .publication-list h3 a:not(:hover):not(:focus-visible) { text-decoration: none; }
 mark, a.honor, .topic[aria-expanded="true"] {
@@ -93,7 +95,7 @@ footer { color: var(--muted); align-items: center; font-size: 14px; }
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--link);
+  color: var(--interest-ink);
   cursor: pointer;
   font: inherit;
   padding: 0;
